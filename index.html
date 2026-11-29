@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#06080d">
+<meta name="description" content="KBTV Pro - live TV channels">
+<title>KBTV Pro - Live TV</title>
+<link rel="icon" href="https://raw.githubusercontent.com/Mrbotrx/Mrbotrx/refs/heads/main/KBPROTV.jpg">
+<link rel="stylesheet" href="style.css">
+
+<!-- hls.js pinned to major version 1 -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1" defer></script>
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <img class="brand-logo" src="https://raw.githubusercontent.com/Mrbotrx/Mrbotrx/refs/heads/main/KBPROTV.jpg" alt="">
+        <div>
+            <strong class="brand-name">KBTV PRO</strong>
+            <small class="brand-sub" id="channelCount">Loading…</small>
+        </div>
+    </div>
+    <button class="icon-btn" id="refreshButton" type="button" aria-label="Refresh channels">↻</button>
+</header>
+
+<div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+        <span>TV CHANNELS 24/7 ON PC &amp; MOBILE • WELCOME TO KBTV PRO • YOUR ENTERTAINMENT, OUR PASSION</span>
+        <span>TV CHANNELS 24/7 ON PC &amp; MOBILE • WELCOME TO KBTV PRO • YOUR ENTERTAINMENT, OUR PASSION</span>
+    </div>
+</div>
+
+<!-- PLAYER DOCK: always locked to the top -->
+<section class="player-dock" id="playerDock">
+
+    <div class="video-frame" id="videoFrame">
+
+        <video id="videoPlayer" playsinline webkit-playsinline preload="auto"></video>
+
+        <div class="overlay placeholder" id="placeholder">
+            <img src="https://raw.githubusercontent.com/Mrbotrx/Mrbotrx/refs/heads/main/KBPROTV.jpg" alt="">
+            <h1>KBTV PRO</h1>
+            <p>Choose a channel to start watching</p>
+        </div>
+
+        <div class="overlay loading-overlay" id="playerLoading" hidden>
+            <div class="spinner"></div>
+            <span>CONNECTING…</span>
+        </div>
+
+        <div class="overlay error-overlay" id="playerError" hidden>
+            <h3>STREAM UNAVAILABLE</h3>
+            <p id="errorText"></p>
+            <div class="btn-row">
+                <button class="btn primary" id="retryButton" type="button">Retry</button>
+                <button class="btn" id="nextButton" type="button">Next channel</button>
+            </div>
+        </div>
+
+        <!-- CONTROL BAR INSIDE PLAYER -->
+        <div class="controls" id="controls">
+            <button class="ctrl" id="playPause" type="button" aria-label="Play or pause">▶</button>
+            <button class="ctrl" id="muteBtn" type="button" aria-label="Mute">🔊</button>
+            <span class="ctrl-text" id="ctrlText">KBTV PRO</span>
+            <button class="ctrl" id="pipBtn" type="button" aria-label="Picture in picture">⧉</button>
+            <button class="ctrl" id="rotateButton" type="button" aria-label="Rotate to landscape fullscreen">⟳</button>
+            <button class="ctrl" id="fullscreenButton" type="button" aria-label="Fullscreen">⛶</button>
+        </div>
+
+    </div>
+
+    <!-- NOW PLAYING BAR -->
+    <div class="now-bar">
+        <div class="now-left">
+            <span class="live-badge off" id="liveBadge">OFF</span>
+            <div class="now-text">
+                <h2 id="currentChannel">Select a channel</h2>
+                <p id="currentGroup"></p>
+            </div>
+        </div>
+        <div class="now-right">
+            <button class="icon-btn" id="favCurrent" type="button" aria-label="Save to favourites" aria-pressed="false" disabled>☆</button>
+            <span class="brand-box">KBTV PRO</span>
+        </div>
+    </div>
+
+</section>
+
+<div class="search-bar" id="searchBar" hidden>
+    <input type="search" id="searchChannel" placeholder="Search channels…" autocomplete="off" aria-label="Search channels">
+</div>
+
+<nav class="chips" id="categories" aria-label="Categories"></nav>
+
+<main>
+    <p class="status-line" id="statusLine" hidden></p>
+    <div id="rows"></div>
+    <p class="empty" id="emptyMessage" hidden>No channel found.</p>
+
+    <section class="about">
+        <img src="https://raw.githubusercontent.com/Mrbotrx/Mrbotrx/refs/heads/main/KBPROTV.jpg" alt="KBTV Pro logo">
+        <h2>KBTV PRO</h2>
+        <p class="about-tag">LIVE TV &amp; OTT ENTERTAINMENT</p>
+        <div class="about-info">
+            <p>APP NAME : KBTV PRO</p>
+            <p>VERSION : 3.4.0</p>
+            <p>MADE BY : KALLYAN BISWAS</p>
+        </div>
+        <div class="notice">
+            <h3>IMPORTANT NOTICE</h3>
+            <p>
+            KBTV Pro অ্যাপে সবসময় উন্নয়নের কাজ চলছে।
+            আরও নতুন ফিচার এবং উন্নত অভিজ্ঞতা নিয়ে
+            আসার চেষ্টা করছি। সামনে আরও ভালো কিছু পাবেন।
+            আমাদের সঙ্গে থাকুন। ❤️
+            </p>
+        </div>
+        <div class="social">
+            <a href="https://www.facebook.com/kallyan.biswas.29" target="_blank" rel="noopener noreferrer">FACEBOOK</a>
+            <a href="https://t.me/iptvlinksm3u8" target="_blank" rel="noopener noreferrer">TELEGRAM</a>
+            <a href="https://t.me/+3jQXyzee8EBiMjE1" target="_blank" rel="noopener noreferrer">GROUP</a>
+        </div>
+        <p class="about-foot">YOUR ENTERTAINMENT, OUR PASSION ❤️ • © 2026 KBTV PRO</p>
+    </section>
+</main>
+
+<nav class="bottom-nav" aria-label="Main">
+    <button class="nav-btn" type="button" data-view="home"><span>⌂</span>Home</button>
+    <button class="nav-btn" type="button" data-view="search"><span>⌕</span>Search</button>
+    <button class="nav-btn" type="button" data-view="favorites"><span>★</span>Favourites</button>
+    <button class="nav-btn" type="button" data-view="recent"><span>↺</span>Recent</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
